@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowDown, Building2, Coffee, MapPin, Megaphone, Monitor, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowDown, Building2, Coffee, Instagram, Linkedin, MapPin, Megaphone, MessageCircle, Monitor, ShieldCheck, Sparkles } from "lucide-react";
 import Image from "next/image";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { Reveal } from "@/components/reveal";
@@ -10,6 +10,16 @@ const projectName = process.env.NEXT_PUBLIC_PROJECT_NAME || "Corner CoWorks";
 const location = process.env.NEXT_PUBLIC_PROJECT_LOCATION || "Bhopal, Madhya Pradesh";
 const tagline = process.env.NEXT_PUBLIC_PROJECT_TAGLINE || "Real estate as a solution, built for professionals. Subscribe, rather than Lease";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const instagramUrl = process.env.NEXT_PUBLIC_INSTAGRAM_URL?.includes("your-profile")
+  ? "https://www.instagram.com/"
+  : process.env.NEXT_PUBLIC_INSTAGRAM_URL;
+const linkedinUrl = process.env.NEXT_PUBLIC_LINKEDIN_URL?.includes("your-profile")
+  ? "https://www.linkedin.com/"
+  : process.env.NEXT_PUBLIC_LINKEDIN_URL;
+const configuredWhatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "";
+const whatsappNumber = /^\d{8,15}$/.test(configuredWhatsappNumber.replace(/\D/g, "")) && !/[A-Z]/i.test(configuredWhatsappNumber)
+  ? configuredWhatsappNumber.replace(/\D/g, "")
+  : "";
 
 const localBusinessJsonLd = {
   "@context": "https://schema.org",
@@ -172,8 +182,16 @@ export default function Home() {
       </div>
 
       <footer className="site-footer">
-        <a className="brand footer-brand" href="#home" aria-label={`${projectName} home`}>
-          <Image className="brand-logo" src="/images/logo-color.png" alt="Corner Coworks" width={180} height={58} /></a>
+        <div className="footer-brand-block">
+          <a className="brand footer-brand" href="#home" aria-label={`${projectName} home`}>
+            <Image className="brand-logo" src="/images/logo-color.png" alt="Corner Coworks" width={180} height={58} />
+          </a>
+          <div className="footer-socials" aria-label="Social media links">
+            <a href={instagramUrl || "https://www.instagram.com/cornercoworks?hvrq=MXBmMGtmaDN0YXR4YQ=="} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Instagram size={17} /></a>
+            <a href={whatsappNumber ? `https://wa.me/${whatsappNumber}` : "#enquire"} aria-label="WhatsApp"><MessageCircle size={17} /></a>
+            <a href={linkedinUrl || "https://www.linkedin.com/company/corner-coworks/"} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin size={17} /></a>
+          </div>
+        </div>
         <span>© {new Date().getFullYear()} {projectName}. All rights reserved.</span>
         <ScrollTop />
       </footer>

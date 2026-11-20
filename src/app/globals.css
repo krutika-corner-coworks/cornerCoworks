@@ -876,10 +876,45 @@ h2 {
     height: 36px
 }
 
-@media(max-width:900px) {
-    .section-pad {
-        padding: 90px 7%
-    }
+.footer-brand-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px
+}
+
+.footer-socials {
+    display: flex;
+    align-items: center;
+    gap: 8px
+}
+
+.footer-socials a {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(11, 42, 122, .35);
+    color: var(--brand-blue);
+    background: transparent;
+    transition: border-color .2s, background-color .2s, color .2s
+}
+
+.footer-socials a svg {
+    stroke: currentColor;
+    color: var(--brand-blue)
+}
+
+ .footer-socials a:hover {
+    border-color: var(--lime);
+    background: var(--lime);
+    color: #fff
+}
+
+.footer-socials a:hover svg {
+    color: #fff;
+    stroke: #fff
+}
 
     .site-header {
         padding: 0 6%
@@ -908,7 +943,6 @@ h2 {
     .form-panel {
         padding: 32px 28px
     }
-}
 
 @media(max-width:650px) {
     .hero {
