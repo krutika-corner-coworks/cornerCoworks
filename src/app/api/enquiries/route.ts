@@ -13,6 +13,7 @@ const enquirySchema = z.object({
   email: z.email().max(254).transform((value) => value.trim().toLowerCase()),
   interest: z.string().trim().min(1).max(100).optional().default("General enquiry"),
   message: z.string().trim().max(1500).optional().default(""),
+  newsletterConsent: z.literal("yes").optional(),
   consent: z.literal("yes").optional(),
   website: z.string().optional().default(""),
 });
@@ -178,6 +179,7 @@ export async function POST(request: NextRequest) {
       ip_location: ipLocation,
       created_at: new Date().toISOString(),
       consent: parsed.data.consent === "yes",
+      newsletter_consent: parsed.data.newsletterConsent === "yes",
     };
 
     const { error: dbError } = await supabase.from("enquiries").insert(lead);

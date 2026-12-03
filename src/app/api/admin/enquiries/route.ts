@@ -25,7 +25,7 @@ export async function GET(request: NextRequest) {
   try {
     if (!(await authorize(request))) return NextResponse.json({ error: "You are not authorised to view enquiries." }, { status: 401 });
     const supabase = getAdminClient();
-    const { data, error } = await supabase.from("enquiries").select("id,name,phone,email,interest,message,ip_location,created_at,status").order("created_at", { ascending: false }).limit(500);
+    const { data, error } = await supabase.from("enquiries").select("id,name,phone,email,interest,message,ip_location,newsletter_consent,created_at,status").order("created_at", { ascending: false }).limit(500);
     if (error) throw error;
     return NextResponse.json({ enquiries: data ?? [] });
   } catch (error) {

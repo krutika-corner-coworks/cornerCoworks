@@ -331,6 +331,99 @@ h2 em {
     background: var(--paper)
 }
 
+.public-events-section {
+    background: #e8e8e0
+}
+
+.public-events-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 30px;
+    margin: 45px 0 42px
+}
+
+.public-events-heading p {
+    max-width: 290px;
+    margin: 0 4% 5px 0;
+    color: #74776e;
+    font-size: 14px;
+    line-height: 1.8
+}
+
+.public-event-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    gap: 16px
+}
+
+.public-event-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 230px;
+    padding: 27px;
+    background: var(--paper);
+    border: 1px solid var(--line)
+}
+
+.public-event-date {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #74776e;
+    font-size: 12px;
+    letter-spacing: .04em
+}
+
+.public-event-date svg {
+    color: #829534
+}
+
+.public-event-card h3 {
+    margin: 23px 0 28px;
+    color: #242820;
+    font-size: clamp(20px, 2.4vw, 29px);
+    font-weight: 500;
+    line-height: 1.25
+}
+
+.public-event-location {
+    margin: -18px 0 24px;
+    color: #74776e;
+    font-size: 13px;
+    line-height: 1.6
+}
+
+.public-event-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto
+}
+
+.public-event-more-btn,
+.public-event-register-btn {
+    min-height: 45px;
+    padding: 13px 15px;
+    gap: 9px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase
+}
+
+.public-event-more-btn {
+    border: 1px solid #aeb1a6;
+    color: #33372f
+}
+
+.public-events-error {
+    margin: 0;
+    color: #8a433b;
+    font-size: 14px
+}
+
 .section-kicker {
     color: #85877e
 }
@@ -1005,6 +1098,20 @@ h2 {
         padding: 75px 7%
     }
 
+    .public-events-heading {
+        display: block;
+        margin: 35px 0
+    }
+
+    .public-events-heading p {
+        margin: 20px 0 0
+    }
+
+    .public-event-card {
+        min-height: 210px;
+        padding: 22px
+    }
+
     .intro-grid,
     .location-section,
     .enquiry-section {
@@ -1457,6 +1564,19 @@ h2 {
 .admin-side-muted {
     color: #52678d;
     margin-top: 5px
+}
+
+button.admin-side-active,
+button.admin-side-muted {
+    width: 100%;
+    border: 0;
+    font: inherit;
+    text-align: left;
+    cursor: pointer
+}
+
+button.admin-side-muted {
+    background: transparent
 }
 
 .admin-side-muted span {
@@ -2227,6 +2347,94 @@ h2 {
 .admin-modal-head h2 {
     font-size: 31px;
     margin: 8px 0 0
+}
+
+.admin-event-add-btn {
+    width: auto;
+    min-width: 130px;
+    justify-content: center;
+    margin: 0;
+    cursor: pointer
+}
+
+.admin-event-board {
+    grid-template-columns: repeat(3, minmax(220px, 1fr));
+    min-width: 714px
+}
+
+.admin-event-card {
+    cursor: default
+}
+
+.admin-event-card .pipeline-card-title {
+    margin: 0;
+    overflow: visible;
+    text-overflow: initial;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    cursor: default
+}
+
+.admin-event-card .pipeline-card-title:hover {
+    color: #122e68
+}
+
+.admin-event-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: #1c3c7c;
+    font-size: 12px;
+    font-weight: 700;
+    overflow-wrap: anywhere
+}
+
+.admin-event-form {
+    display: grid;
+    gap: 17px;
+    margin-top: 26px
+}
+
+.admin-event-form label {
+    display: grid;
+    gap: 8px;
+    color: #526078;
+    font-size: 12px;
+    font-weight: 600
+}
+
+.admin-event-form input {
+    width: 100%;
+    min-height: 43px;
+    border: 1px solid #d5dce8;
+    border-radius: 4px;
+    padding: 10px 12px;
+    background: #fff;
+    color: #1b2b4a;
+    font: inherit;
+    font-size: 13px
+}
+
+.admin-event-form input:focus {
+    outline: 2px solid #8ca33d;
+    outline-offset: 1px
+}
+
+.admin-event-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 5px
+}
+
+.admin-event-form-actions .admin-primary-btn {
+    min-width: 110px;
+    justify-content: center;
+    margin: 0;
+    cursor: pointer
+}
+
+.admin-event-form-actions .admin-close-btn {
+    min-width: 90px
 }
 
 .admin-detail-name {

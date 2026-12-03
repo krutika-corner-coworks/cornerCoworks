@@ -182,8 +182,8 @@ The admin dashboard is available at `/admin`. It uses Supabase Auth for sign-in 
    ```
 
    The public anon/publishable key is intended for browser authentication. Never put the service-role key in a `NEXT_PUBLIC_` variable.
-3. In Supabase **SQL Editor**, run the updated `supabase/schema.sql` script. If the enquiries table already exists, the migration adds the `status` column used by the dashboard.
+3. In Supabase **SQL Editor**, run the updated `supabase/schema.sql` script. It creates or upgrades the events table and adds the enquiry columns used by the dashboard.
 4. Restart the development server (`Ctrl+C`, then `npm run dev`) and visit `http://localhost:3000/admin`.
 5. Sign in with the administrator account created in Supabase Authentication.
 
-The dashboard supports enquiry search, status filtering, status updates, lead details, CSV export and sign-out. The API verifies the Supabase access token and checks that its user email matches `ADMIN_EMAIL` before allowing access. For production, use a strong unique admin password, enable MFA in Supabase where possible, and restrict administrator account creation to trusted personnel.
+The dashboard supports enquiry management and CSV export, plus event creation (title, start date/time, optional location, and link) and New/Activated/Closed status management. Activated future events appear on the public homepage; event details and registration link to the URL entered by the admin. Event administration is protected by the Supabase access token and `ADMIN_EMAIL` check. For production, use a strong unique admin password, enable MFA in Supabase where possible, and restrict administrator account creation to trusted personnel.

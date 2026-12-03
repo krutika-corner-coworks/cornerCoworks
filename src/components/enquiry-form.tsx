@@ -305,9 +305,17 @@ export function EnquiryForm() {
         <FieldError id="interest-error" message={errors.interest} />
       </label> */}
       {/* <label>Leave Your Message <small>(Optional)</small><textarea name="message" placeholder="Tell us a little about what you are looking for..." rows={4} maxLength={1500} /></label> */}
+      <div className="consent-row newsletter-consent">
+        <input id="newsletter-consent" type="checkbox" name="newsletterConsent" value="yes" />
+        <label htmlFor="newsletter-consent">I’d like to receive the Corner CoWorks newsletter and occasional updates. I can unsubscribe at any time.</label>
+      </div>
       {/* <div className="consent-field"><div className="consent-row"><input type="checkbox" id="consent" name="consent" value="yes" required aria-invalid={Boolean(errors.consent)} aria-describedby={errors.consent ? "consent-error" : undefined} onChange={() => clearError("consent")} /><label htmlFor="consent">I agree to be contacted about this project and accept the privacy notice.</label></div><FieldError id="consent-error" message={errors.consent} /></div>
       <div className="honeypot" aria-hidden="true"><label>Leave this field empty<input name="website" tabIndex={-1} autoComplete="off" /></label></div> */}
-      <button className="button button-submit" type="submit" disabled={status === "loading"}>
+      <button
+        className="button button-submit"
+        type="submit"
+        disabled={status === "loading" || !isPhoneValid || verifiedPhone !== normalizedPhone || !isEmailValid || verifiedEmail !== normalizedEmail}
+      >
         {status === "loading" ? <>Submitting <LoaderCircle className="spin" size={17} /></> : <>Know more about Corner CoWorks<ArrowRight size={17} /></>}
       </button>
       {message && <div className={`form-message ${status}`} role="status">{status === "success" && <CheckCircle2 size={18} />}{message}</div>}

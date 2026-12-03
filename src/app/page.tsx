@@ -5,6 +5,7 @@ import { Reveal } from "@/components/reveal";
 import { SiteHeader } from "@/components/site-header";
 import { HeroBackground } from "@/components/hero-background";
 import { ScrollTop } from "@/components/scroll-top";
+import { UpcomingEvents } from "@/components/upcoming-events";
 
 const projectName = process.env.NEXT_PUBLIC_PROJECT_NAME || "Corner CoWorks";
 const location = process.env.NEXT_PUBLIC_PROJECT_LOCATION || "Bhopal, Madhya Pradesh";
@@ -64,6 +65,7 @@ export default function Home() {
       </section>
 
       <div className="section-container">
+      <UpcomingEvents />
       <Reveal>
         <section className="intro-section section-pad" id="vision">
         <div className="section-kicker">01 / THE VISION</div>
