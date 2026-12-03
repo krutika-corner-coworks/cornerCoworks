@@ -9,7 +9,7 @@ create table if not exists public.enquiries (
   ip_address text,
   ip_location text,
   consent boolean not null default false,
-  status text not null default 'New' check (status in ('New', 'Contacted', 'Qualified', 'Closed')),
+  status text not null default 'New' check (status in ('New', 'Contacted', 'Activated', 'Waitlist', 'Visited')),
   created_at timestamptz not null default now()
 );
 
@@ -23,7 +23,243 @@ alter table public.enquiries enable row level security;
 -- No public read/insert policy is intentionally created. Server-side API inserts
 -- use the service role and bypass RLS. Add authenticated admin policies later.
 
+-- Short-lived, one-time email verification codes for public enquiries.
+create table if not exists public.enquiry_email_verifications (
+  email text primary key,
+  code_hash text not null,
+  expires_at timestamptz not null,
+  sent_at timestamptz not null default now(),
+  attempts integer not null default 0 check (attempts between 0 and 5),
+  verified_at timestamptz,
+  send_window_started_at timestamptz not null default now(),
+  send_count integer not null default 1 check (send_count between 1 and 5)
+);
+alter table public.enquiry_email_verifications enable row level security;
+
+create or replace function public.reserve_enquiry_email_otp_send(
+  p_email text,
+  p_code_hash text,
+  p_expires_at timestamptz
+)
+returns text
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  verification public.enquiry_email_verifications%rowtype;
+  next_window_started_at timestamptz;
+  next_send_count integer;
+begin
+  perform pg_advisory_xact_lock(hashtextextended(p_email, 0));
+  select * into verification
+    from public.enquiry_email_verifications
+    where email = p_email
+    for update;
+
+  if found then
+    if verification.sent_at > now() - interval '1 minute' then
+      return 'cooldown';
+    end if;
+    if verification.send_window_started_at > now() - interval '1 hour' then
+      if verification.send_count >= 5 then
+        return 'limit';
+      end if;
+      next_window_started_at := verification.send_window_started_at;
+      next_send_count := verification.send_count + 1;
+    else
+      next_window_started_at := now();
+      next_send_count := 1;
+    end if;
+
+    update public.enquiry_email_verifications
+      set code_hash = p_code_hash,
+          expires_at = p_expires_at,
+          sent_at = now(),
+          attempts = 0,
+          verified_at = null,
+          send_window_started_at = next_window_started_at,
+          send_count = next_send_count
+      where email = p_email;
+  else
+    insert into public.enquiry_email_verifications (
+      email, code_hash, expires_at, sent_at, attempts, send_window_started_at, send_count
+    ) values (
+      p_email, p_code_hash, p_expires_at, now(), 0, now(), 1
+    );
+  end if;
+
+  return 'sent';
+end;
+$$;
+
+create or replace function public.verify_enquiry_email_otp(
+  p_email text,
+  p_code_hash text
+)
+returns text
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  verification public.enquiry_email_verifications%rowtype;
+begin
+  perform pg_advisory_xact_lock(hashtextextended(p_email, 0));
+  select * into verification
+    from public.enquiry_email_verifications
+    where email = p_email
+    for update;
+
+  if not found or verification.expires_at <= now() then
+    return 'expired';
+  end if;
+  if verification.verified_at is not null then
+    return 'verified';
+  end if;
+  if verification.attempts >= 5 then
+    return 'locked';
+  end if;
+  if verification.code_hash <> p_code_hash then
+    update public.enquiry_email_verifications
+      set attempts = attempts + 1
+      where email = p_email;
+    return 'invalid';
+  end if;
+
+  update public.enquiry_email_verifications
+    set verified_at = now()
+    where email = p_email;
+  return 'verified';
+end;
+$$;
+
+revoke all on function public.reserve_enquiry_email_otp_send(text, text, timestamptz) from public, anon, authenticated;
+revoke all on function public.verify_enquiry_email_otp(text, text) from public, anon, authenticated;
+grant execute on function public.reserve_enquiry_email_otp_send(text, text, timestamptz) to service_role;
+grant execute on function public.verify_enquiry_email_otp(text, text) to service_role;
+
+-- Short-lived, one-time phone verification codes delivered through WhatsApp.
+create table if not exists public.enquiry_phone_verifications (
+  phone text primary key,
+  code_hash text not null,
+  expires_at timestamptz not null,
+  sent_at timestamptz not null default now(),
+  attempts integer not null default 0 check (attempts between 0 and 5),
+  verified_at timestamptz,
+  send_window_started_at timestamptz not null default now(),
+  send_count integer not null default 1 check (send_count between 1 and 5)
+);
+alter table public.enquiry_phone_verifications enable row level security;
+
+create or replace function public.reserve_enquiry_phone_otp_send(
+  p_phone text,
+  p_code_hash text,
+  p_expires_at timestamptz
+)
+returns text
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  verification public.enquiry_phone_verifications%rowtype;
+  next_window_started_at timestamptz;
+  next_send_count integer;
+begin
+  perform pg_advisory_xact_lock(hashtextextended(p_phone, 0));
+  select * into verification
+    from public.enquiry_phone_verifications
+    where phone = p_phone
+    for update;
+
+  if found then
+    if verification.sent_at > now() - interval '1 minute' then
+      return 'cooldown';
+    end if;
+    if verification.send_window_started_at > now() - interval '1 hour' then
+      if verification.send_count >= 5 then
+        return 'limit';
+      end if;
+      next_window_started_at := verification.send_window_started_at;
+      next_send_count := verification.send_count + 1;
+    else
+      next_window_started_at := now();
+      next_send_count := 1;
+    end if;
+
+    update public.enquiry_phone_verifications
+      set code_hash = p_code_hash,
+          expires_at = p_expires_at,
+          sent_at = now(),
+          attempts = 0,
+          verified_at = null,
+          send_window_started_at = next_window_started_at,
+          send_count = next_send_count
+      where phone = p_phone;
+  else
+    insert into public.enquiry_phone_verifications (
+      phone, code_hash, expires_at, sent_at, attempts, send_window_started_at, send_count
+    ) values (
+      p_phone, p_code_hash, p_expires_at, now(), 0, now(), 1
+    );
+  end if;
+
+  return 'sent';
+end;
+$$;
+
+create or replace function public.verify_enquiry_phone_otp(
+  p_phone text,
+  p_code_hash text
+)
+returns text
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  verification public.enquiry_phone_verifications%rowtype;
+begin
+  perform pg_advisory_xact_lock(hashtextextended(p_phone, 0));
+  select * into verification
+    from public.enquiry_phone_verifications
+    where phone = p_phone
+    for update;
+
+  if not found or verification.expires_at <= now() then
+    return 'expired';
+  end if;
+  if verification.verified_at is not null then
+    return 'verified';
+  end if;
+  if verification.attempts >= 5 then
+    return 'locked';
+  end if;
+  if verification.code_hash <> p_code_hash then
+    update public.enquiry_phone_verifications
+      set attempts = attempts + 1
+      where phone = p_phone;
+    return 'invalid';
+  end if;
+
+  update public.enquiry_phone_verifications
+    set verified_at = now()
+    where phone = p_phone;
+  return 'verified';
+end;
+$$;
+
+revoke all on function public.reserve_enquiry_phone_otp_send(text, text, timestamptz) from public, anon, authenticated;
+revoke all on function public.verify_enquiry_phone_otp(text, text) from public, anon, authenticated;
+grant execute on function public.reserve_enquiry_phone_otp_send(text, text, timestamptz) to service_role;
+grant execute on function public.verify_enquiry_phone_otp(text, text) to service_role;
+
 -- Safe migration for projects where the enquiries table was created before the admin dashboard.
 alter table public.enquiries add column if not exists status text not null default 'New';
 alter table public.enquiries drop constraint if exists enquiries_status_check;
-alter table public.enquiries add constraint enquiries_status_check check (status in ('New', 'Contacted', 'Qualified', 'Closed'));
+update public.enquiries set status = 'Contacted' where status in ('Active', 'Qualified');
+update public.enquiries set status = 'Waitlist' where status in ('InActive', 'Closed');
+alter table public.enquiries add constraint enquiries_status_check check (status in ('New', 'Contacted', 'Activated', 'Waitlist', 'Visited'));
+
+notify pgrst, 'reload schema';

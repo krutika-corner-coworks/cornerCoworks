@@ -413,17 +413,19 @@
 }
 
 .admin-sidebar {
-  background: var(--brand-blue-deep)
+  background: #fff;
+  border-right: 1px solid #dde4ef;
+  color: #4e6486
 }
 
 .admin-side-active {
-  background: #16367c;
-  color: #ff9a4a
+  background: #edf2ff;
+  color: #153d91
 }
 
 .admin-side-muted,
 .admin-side-bottom>button {
-  color: #d1dcf0
+  color: #52678d
 }
 
 .admin-secure-note,
@@ -438,7 +440,7 @@
 .admin-side-brand small,
 .admin-secure-note small,
 .admin-side-label {
-  color: #aab9d6
+  color: #7a879c
 }
 
 .admin-brand-caption {
@@ -651,6 +653,14 @@
   line-height: 1.4
 }
 
+.enquiry-form .field-hint {
+  margin: 0;
+  color: #53647f;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4
+}
+
 .enquiry-form input:not([type=checkbox]),
 .enquiry-form select,
 .enquiry-form textarea {
@@ -662,6 +672,79 @@
   color: #1b2b4a;
   font-size: 13px;
   line-height: 1.4
+}
+
+.enquiry-form .phone-field {
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  border: 1px solid #d5dce8;
+  border-radius: 6px;
+  background: #fff
+}
+
+.enquiry-form .phone-prefix {
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border-right: 1px solid #d5dce8;
+  background: #f6f8fc;
+  color: #53647f;
+  font-size: 13px;
+  font-weight: 700
+}
+
+.enquiry-form .phone-field input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  border-radius: 0;
+  background: transparent
+}
+
+.enquiry-form .phone-field input:focus {
+  box-shadow: none
+}
+
+.enquiry-form .email-otp-button,
+.enquiry-form .otp-entry button {
+  min-height: 36px;
+  padding: 7px 11px;
+  border: 1px solid #0b2a7a;
+  border-radius: 6px;
+  background: #0b2a7a;
+  color: #fff;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer
+}
+
+.enquiry-form .email-otp-button {
+  align-self: flex-start
+}
+
+.enquiry-form .email-otp-button:disabled,
+.enquiry-form .otp-entry button:disabled {
+  opacity: .65;
+  cursor: wait
+}
+
+.enquiry-form .otp-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px
+}
+
+.enquiry-form .otp-entry button {
+  min-width: 74px
+}
+
+.enquiry-form .otp-entry input:disabled {
+  background: #f6f8fc;
+  color: #8b95a5;
+  cursor: not-allowed
 }
 
 .enquiry-form textarea {
@@ -677,6 +760,10 @@
 
 .enquiry-form input[aria-invalid="true"],
 .enquiry-form select[aria-invalid="true"] {
+  border-color: #b42318
+}
+
+.enquiry-form .phone-field.is-invalid {
   border-color: #b42318
 }
 

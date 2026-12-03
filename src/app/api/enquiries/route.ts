@@ -5,9 +5,12 @@ import { z } from "zod";
 export const runtime = "nodejs";
 
 const enquirySchema = z.object({
-  name: z.string().trim().min(2).max(100),
-  phone: z.string().trim().min(8).max(20),
-  email: z.email().max(254),
+  name: z.string().trim().min(2).max(100).refine(
+    (value) => /^\p{L}+(?: \p{L}+)*$/u.test(value.normalize("NFC")),
+    "Name must contain letters and spaces only.",
+  ),
+  phone: z.string().regex(/^\+91[6-9]\d{9}$/, "Enter a valid 10-digit Indian mobile number."),
+  email: z.email().max(254).transform((value) => value.trim().toLowerCase()),
   interest: z.string().trim().min(1).max(100).optional().default("General enquiry"),
   message: z.string().trim().max(1500).optional().default(""),
   consent: z.literal("yes").optional(),
@@ -116,22 +119,6 @@ export async function POST(request: NextRequest) {
     // Quietly accept bot submissions that fill the hidden honeypot field.
     if (parsed.data.website) return NextResponse.json({ ok: true });
 
-    const ip = getClientIp(request);
-    const ipLocation = await getApproximateLocation(ip);
-    const createdAt = new Date().toISOString();
-
-    const lead = {
-      name: parsed.data.name,
-      phone: parsed.data.phone,
-      email: parsed.data.email,
-      interest: parsed.data.interest,
-      message: parsed.data.message,
-      ip_address: ip,
-      ip_location: ipLocation,
-      created_at: createdAt,
-      consent: parsed.data.consent === "yes",
-    };
-
     const supabaseUrl = process.env.SUPABASE_URL;
     const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
     if (!supabaseUrl || !supabaseKey) {
@@ -151,6 +138,48 @@ export async function POST(request: NextRequest) {
     const supabase = createClient(supabaseUrl, supabaseKey, {
       auth: { persistSession: false, autoRefreshToken: false },
     });
+    const [emailVerificationResult, phoneVerificationResult] = await Promise.all([
+      supabase
+        .from("enquiry_email_verifications")
+        .select("verified_at,expires_at")
+        .eq("email", parsed.data.email)
+        .maybeSingle(),
+      supabase
+        .from("enquiry_phone_verifications")
+        .select("verified_at,expires_at")
+        .eq("phone", parsed.data.phone)
+        .maybeSingle(),
+    ]);
+    if (emailVerificationResult.error || phoneVerificationResult.error) {
+      console.error(
+        "Enquiry verification lookup failed:",
+        emailVerificationResult.error?.message || phoneVerificationResult.error?.message,
+      );
+      return NextResponse.json({ error: "Email or phone verification is temporarily unavailable. Please try again later." }, { status: 503 });
+    }
+    const emailVerification = emailVerificationResult.data;
+    const phoneVerification = phoneVerificationResult.data;
+    if (!emailVerification?.verified_at || new Date(emailVerification.expires_at).getTime() <= Date.now()) {
+      return NextResponse.json({ error: "Verify your email address with the code we sent before submitting." }, { status: 400 });
+    }
+    if (!phoneVerification?.verified_at || new Date(phoneVerification.expires_at).getTime() <= Date.now()) {
+      return NextResponse.json({ error: "Verify your mobile number with the WhatsApp code we sent before submitting." }, { status: 400 });
+    }
+
+    const ip = getClientIp(request);
+    const ipLocation = await getApproximateLocation(ip);
+    const lead = {
+      name: parsed.data.name,
+      phone: parsed.data.phone,
+      email: parsed.data.email,
+      interest: parsed.data.interest,
+      message: parsed.data.message,
+      ip_address: ip,
+      ip_location: ipLocation,
+      created_at: new Date().toISOString(),
+      consent: parsed.data.consent === "yes",
+    };
+
     const { error: dbError } = await supabase.from("enquiries").insert(lead);
     if (dbError) {
       console.error("Supabase insert failed:", dbError.message);
@@ -162,6 +191,21 @@ export async function POST(request: NextRequest) {
       }
       return NextResponse.json({ error: "We couldn't save your enquiry right now. Please try again shortly." }, { status: 500 });
     }
+
+    const [consumeEmailResult, consumePhoneResult] = await Promise.all([
+      supabase
+        .from("enquiry_email_verifications")
+        .delete()
+        .eq("email", parsed.data.email)
+        .eq("verified_at", emailVerification.verified_at),
+      supabase
+        .from("enquiry_phone_verifications")
+        .delete()
+        .eq("phone", parsed.data.phone)
+        .eq("verified_at", phoneVerification.verified_at),
+    ]);
+    if (consumeEmailResult.error) console.error("Email verification consumption failed:", consumeEmailResult.error.message);
+    if (consumePhoneResult.error) console.error("Phone verification consumption failed:", consumePhoneResult.error.message);
 
     // Save first. Notification failures do not discard a lead already stored in the DB.
     const [emailResult, whatsappResult] = await Promise.allSettled([

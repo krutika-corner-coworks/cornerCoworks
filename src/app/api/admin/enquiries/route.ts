@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 
 export const runtime = "nodejs";
-const allowedStatuses = ["New", "Contacted", "Qualified", "Closed"] as const;
+const allowedStatuses = ["New", "Contacted", "Activated", "Waitlist", "Visited"] as const;
 type LeadStatus = (typeof allowedStatuses)[number];
 
 function getAdminClient() {
@@ -49,6 +49,9 @@ export async function PATCH(request: NextRequest) {
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error("Admin enquiries PATCH failed:", error);
+    if (typeof error === "object" && error !== null && "code" in error && error.code === "23514") {
+      return NextResponse.json({ error: "The enquiry status constraint is outdated. Run the latest supabase/schema.sql in the Supabase SQL Editor." }, { status: 409 });
+    }
     return NextResponse.json({ error: "Unable to update this enquiry." }, { status: 500 });
   }
 }

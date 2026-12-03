@@ -1292,71 +1292,185 @@ h2 {
 
 .admin-shell {
     min-height: 100vh;
-    background: #f3f4ef;
+    background: #f3f6fb;
     display: flex;
     color: #20251f
 }
 
+.admin-appbar {
+    position: fixed;
+    z-index: 40;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 0 18px;
+    border-bottom: 1px solid #dde4ef;
+    background: #fff;
+}
+
+.admin-appbar-brand {
+    width: 228px;
+    flex: 0 0 228px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-appbar-brand img {
+    width: 112px !important;
+    height: 38px !important;
+}
+
+.admin-appbar-brand span {
+    display: inline-flex;
+    height: 24px;
+    align-items: center;
+    white-space: nowrap;
+    border-radius: 2px;
+    background: #fff1e5;
+    color: #d56c16;
+    padding: 0 8px;
+    font-size: 11px;
+}
+
+.admin-appbar-nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    color: #677895;
+    font-size: 14px;
+}
+
+.admin-appbar-nav span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+}
+
+.admin-appbar-nav i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #c5cfdf;
+}
+
+.admin-appbar-nav .active {
+    color: #153d91;
+    font-weight: 700;
+}
+
+.admin-appbar-nav .active i {
+    background: #8eaef4;
+}
+
+.admin-appbar-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #93a0b5;
+    font-size: 12px;
+}
+
+.admin-appbar-right button {
+    border: 0;
+    background: transparent;
+    color: #667590;
+    cursor: pointer;
+}
+
 .admin-sidebar {
-    width: 245px;
-    flex: 0 0 245px;
-    background: #202722;
-    color: #fff;
-    padding: 29px 20px;
+    width: 226px;
+    flex: 0 0 226px;
+    background: #fff;
+    color: #44546e;
+    padding: 22px 16px 16px;
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
+    min-height: calc(100vh - 64px);
     position: sticky;
-    top: 0;
-    height: 100vh
+    top: 64px;
+    height: calc(100vh - 64px);
+    border-right: 1px solid #dfe5ef
 }
 
 .admin-side-brand {
-    padding: 0 5px 35px;
-    border-bottom: 1px solid #ffffff1c
+    padding: 0 4px 16px;
+    border-bottom: 0;
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 10px
 }
 
-.admin-side-brand>span {
-    background: #333e34;
-    color: var(--lime)
+.admin-profile-avatar {
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 9px !important;
+    background: #092c78 !important;
+    color: #fff !important;
+    display: grid !important;
+    place-items: center;
+    font-weight: 700;
+}
+
+.admin-side-brand strong {
+    color: #2c3c58;
+    font-size: 14px;
+    letter-spacing: 0;
 }
 
 .admin-side-brand small {
-    color: #9da69a
+    color: #7a879c;
+    font-size: 11px;
+    letter-spacing: 0
 }
 
 .admin-side-label {
     font-size: 8px;
     letter-spacing: .2em;
     color: #858e82;
-    margin: 34px 8px 13px
+    margin: 10px 8px 7px
 }
 
 .admin-side-active,
 .admin-side-muted {
-    height: 44px;
+    height: 40px;
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 0 12px;
-    font-size: 14px
+    gap: 8px;
+    padding: 0 10px;
+    font-size: 15px
 }
 
 .admin-side-active {
-    background: #394337;
-    color: var(--lime)
+    background: #edf2ff;
+    color: #0b3a91;
+    border-radius: 7px
 }
 
 .admin-side-muted {
-    color: #c1c8bd;
+    color: #52678d;
     margin-top: 5px
 }
 
 .admin-side-muted span {
     margin-left: auto;
-    font-size: 9px;
-    background: #ffffff18;
-    padding: 3px 7px
+    min-width: 20px;
+    height: 20px;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    background: #092c78;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 0
 }
 
 .admin-side-bottom {
@@ -1381,12 +1495,12 @@ h2 {
 }
 
 .admin-secure-note strong {
-    font-size: 10px;
+    font-size: 12px;
     color: #f2f4ed
 }
 
 .admin-secure-note small {
-    font-size: 8px;
+    font-size: 10px;
     color: #9da69a
 }
 
@@ -1397,7 +1511,7 @@ h2 {
     background: none;
     border: 0;
     color: #c1c8bd;
-    font-size: 10px;
+    font-size: 12px;
     padding: 10px 5px;
     cursor: pointer
 }
@@ -1405,7 +1519,8 @@ h2 {
 .admin-main {
     flex: 1;
     min-width: 0;
-    padding: 38px clamp(24px, 4.4vw, 66px) 24px
+    margin-top: 64px;
+    padding: 24px 30px 24px 32px
 }
 
 .admin-topbar {
@@ -1416,8 +1531,16 @@ h2 {
 }
 
 .admin-topbar h1 {
-    font-size: clamp(35px, 3.5vw, 48px);
-    margin: 9px 0 0
+    color: #092c78;
+    font-size: 29px;
+    line-height: 1;
+    margin: 0
+}
+
+.admin-dashboard-subtitle {
+    margin: 7px 0 0;
+    color: #667995;
+    font-size: 14px;
 }
 
 .admin-top-actions {
@@ -1431,7 +1554,7 @@ h2 {
     align-items: center;
     gap: 9px;
     color: #72776d;
-    font-size: 10px
+    font-size: 12px
 }
 
 .admin-avatar,
@@ -1478,7 +1601,7 @@ h2 {
     border-radius: 999px;
     background: #ff6b00;
     color: #fff;
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 700;
     line-height: 1
 }
@@ -1503,12 +1626,12 @@ h2 {
     justify-content: space-between;
     border-bottom: 1px solid #e5eaf2;
     color: #15284f;
-    font-size: 13px;
+    font-size: 15px;
 }
 
 .admin-notification-heading span {
     color: #78859e;
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .admin-notification-menu ul {
@@ -1541,28 +1664,29 @@ h2 {
 .admin-notification-menu li strong {
     display: block;
     color: #15284f;
-    font-size: 13px;
+    font-size: 15px;
 }
 
 .admin-notification-menu li p {
     margin: 3px 0;
     color: #53627d;
-    font-size: 12px;
+    font-size: 14px;
 }
 
 .admin-notification-menu li small {
     color: #8994a6;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .admin-notification-empty {
     margin: 0;
     padding: 20px 17px;
     color: #78859e;
-    font-size: 12px;
+    font-size: 14px;
 }
 
 .admin-welcome {
+    display: none;
     margin-top: 34px;
     border: 1px solid #e1e4da;
     background: #fff;
@@ -1577,7 +1701,7 @@ h2 {
     display: flex;
     align-items: center;
     gap: 9px;
-    font-size: 8px;
+    font-size: 10px;
     letter-spacing: .17em;
     font-weight: 700
 }
@@ -1593,7 +1717,7 @@ h2 {
 .admin-welcome p {
     margin: 0;
     color: #858a7e;
-    font-size: 10px
+    font-size: 12px
 }
 
 .admin-alert-wide {
@@ -1603,23 +1727,27 @@ h2 {
 .admin-stats {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 13px;
-    margin: 17px 0 27px
+    gap: 14px;
+    margin: 18px 0 18px
 }
 
 .admin-stats article {
     background: #fff;
-    border: 1px solid #e4e6de;
-    padding: 19px 20px;
-    min-height: 128px
+    border: 1px solid #dfe5ef;
+    border-radius: 11px;
+    padding: 17px 19px;
+    min-height: 118px
 }
 
 .admin-stat-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    color: #858a7e;
-    font-size: 10px
+    color: #5572a0;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    font-weight: 700
 }
 
 .admin-stat-top svg {
@@ -1628,20 +1756,22 @@ h2 {
 
 .admin-stats article>strong {
     display: block;
-    font-size: 34px;
+    color: #092c78;
+    font-size: 32px;
     letter-spacing: -.06em;
-    font-weight: 500;
-    margin: 12px 0 2px
+    font-weight: 800;
+    margin: 10px 0 4px
 }
 
 .admin-stats article>small {
-    font-size: 9px;
-    color: #9a9e94
+    font-size: 12px;
+    color: #6f7c94
 }
 
 .admin-leads-panel {
     background: #fff;
-    border: 1px solid #e3e6dd
+    border: 1px solid #dfe5ef;
+    border-radius: 11px
 }
 
 .admin-panel-heading {
@@ -1653,13 +1783,13 @@ h2 {
 }
 
 .admin-panel-heading h2 {
-    font-size: 22px;
+    font-size: 24px;
     letter-spacing: -.05em;
     margin: 7px 0 0
 }
 
 .admin-panel-heading h2 span {
-    font: 10px Arial;
+    font: 12px Arial;
     color: #8c9286;
     background: #f0f2eb;
     padding: 5px 8px;
@@ -1676,7 +1806,7 @@ h2 {
     color: #fff;
     border: 0;
     padding: 11px 14px;
-    font-size: 9px;
+    font-size: 11px;
     cursor: pointer
 }
 
@@ -1690,6 +1820,213 @@ h2 {
     justify-content: space-between;
     gap: 12px;
     padding: 0 24px 17px
+}
+
+.pipeline-scroll {
+    overflow-x: auto;
+    padding: 0 20px 19px;
+}
+
+.pipeline-board {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(188px, 1fr));
+    align-items: start;
+    gap: 12px;
+    min-width: 988px;
+}
+
+.pipeline-column {
+    min-width: 0;
+    padding: 12px 10px;
+    border-radius: 12px;
+    background: #eef2f8;
+}
+
+.pipeline-column--dragover {
+    outline: 2px dashed #6d8bc2;
+    outline-offset: -3px;
+    background: #e7eefb;
+}
+
+.pipeline-column-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 2px 5px 10px;
+}
+
+.pipeline-column-heading h3 {
+    margin: 0;
+    color: #536b93;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.pipeline-column-heading span {
+    color: #536b93;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.pipeline-column--new .pipeline-column-heading h3,
+.pipeline-column--new .pipeline-column-heading span {
+    color: #183976;
+}
+
+.pipeline-column--contacted .pipeline-column-heading h3,
+.pipeline-column--contacted .pipeline-column-heading span {
+    color: #a64c08;
+}
+
+.pipeline-column--activated .pipeline-column-heading h3,
+.pipeline-column--activated .pipeline-column-heading span {
+    color: #237645;
+}
+
+.pipeline-column--waitlist .pipeline-column-heading h3,
+.pipeline-column--waitlist .pipeline-column-heading span {
+    color: #ae2934;
+}
+
+.pipeline-column--visited .pipeline-column-heading h3,
+.pipeline-column--visited .pipeline-column-heading span {
+    color: #806000;
+}
+
+.pipeline-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.pipeline-card {
+    min-width: 0;
+    padding: 12px 11px;
+    border: 1px solid #e0e6f0;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 5px 13px rgba(27, 48, 86, .07);
+    cursor: grab;
+}
+
+.pipeline-card--dragging {
+    opacity: .5;
+    cursor: grabbing;
+}
+
+.pipeline-card-title {
+    display: block;
+    max-width: 100%;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    background: transparent;
+    color: #122e68;
+    font-size: 16px;
+    font-weight: 800;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.pipeline-card-title:hover {
+    color: #4164a2;
+}
+
+.pipeline-card-contact,
+.pipeline-card-message {
+    margin: 5px 0 0;
+    color: #6a7d9d;
+    font-size: 14px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.pipeline-card-message {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.pipeline-card>small {
+    display: block;
+    margin-top: 7px;
+    color: #98a4b7;
+    font-size: 12px;
+}
+
+.pipeline-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+    margin-top: 10px;
+}
+
+.pipeline-back-btn,
+.pipeline-next-btn {
+    min-height: 31px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.pipeline-back-btn {
+    width: 34px;
+    flex: 0 0 34px;
+    border: 1px solid #dfe6f2;
+    background: #fff;
+    color: #1c3c7c;
+    font-size: 14px;
+}
+
+.pipeline-next-btn {
+    margin-left: auto;
+    border: 0;
+    background: #1c3779;
+    color: #fff;
+    padding: 0 11px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.pipeline-back-btn:disabled,
+.pipeline-next-btn:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
+.pipeline-current-stage {
+    margin-left: auto;
+    color: #74839b;
+    font-size: 12px;
+}
+
+.pipeline-empty {
+    margin: 8px 4px;
+    color: #7d8ba2;
+    font-size: 14px;
+}
+
+.pipeline-load-more {
+    min-height: 34px;
+    margin-top: 2px;
+    border: 1px solid #d5deed;
+    border-radius: 8px;
+    background: #fff;
+    color: #26477f;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.pipeline-load-more:hover {
+    border-color: #9eb2d4;
+    background: #f8faff;
 }
 
 .admin-search {
@@ -1707,7 +2044,7 @@ h2 {
     border: 0;
     outline: none;
     width: 100%;
-    font-size: 10px;
+    font-size: 13px;
     background: transparent
 }
 
@@ -1726,7 +2063,7 @@ h2 {
     outline: none;
     appearance: none;
     background: transparent;
-    font-size: 10px;
+    font-size: 13px;
     color: #51584c;
     cursor: pointer
 }
@@ -1745,7 +2082,7 @@ h2 {
 .admin-table th {
     background: #f7f8f4;
     color: #92978c;
-    font-size: 8px;
+    font-size: 10px;
     letter-spacing: .14em;
     font-weight: 700;
     padding: 13px 18px
@@ -1754,7 +2091,7 @@ h2 {
 .admin-table td {
     border-top: 1px solid #edf0e9;
     padding: 15px 18px;
-    font-size: 10px;
+    font-size: 12px;
     color: #656b60
 }
 
@@ -1768,14 +2105,14 @@ h2 {
 }
 
 .admin-contact-name {
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 700;
     color: #30372d;
     margin-bottom: 5px
 }
 
 .admin-contact-sub {
-    font-size: 9px;
+    font-size: 11px;
     color: #999e93
 }
 
@@ -1783,7 +2120,7 @@ h2 {
     border: 0;
     border-radius: 20px;
     padding: 7px 10px;
-    font-size: 9px;
+    font-size: 11px;
     outline: none;
     cursor: pointer
 }
@@ -1793,17 +2130,12 @@ h2 {
     color: #86742c
 }
 
-.status-contacted {
+.status-active {
     background: #e9f0fa;
     color: #45678f
 }
 
-.status-qualified {
-    background: #eaf2df;
-    color: #5c7830
-}
-
-.status-closed {
+.status-inactive {
     background: #edf0ec;
     color: #687066
 }
@@ -1812,7 +2144,7 @@ h2 {
     border: 0;
     background: transparent;
     color: #7a8d3a;
-    font-size: 9px;
+    font-size: 11px;
     cursor: pointer
 }
 
@@ -1838,19 +2170,19 @@ h2 {
 
 .admin-empty strong {
     color: #51594c;
-    font-size: 14px;
+    font-size: 16px;
     margin-bottom: 5px
 }
 
 .admin-empty span {
-    font-size: 9px
+    font-size: 11px
 }
 
 .admin-table-foot {
     padding: 14px 20px;
     border-top: 1px solid #edf0e9;
     color: #999e93;
-    font-size: 9px;
+    font-size: 11px;
     display: flex;
     justify-content: space-between
 }
@@ -1860,7 +2192,7 @@ h2 {
     justify-content: space-between;
     padding: 20px 2px;
     color: #a0a598;
-    font-size: 8px;
+    font-size: 10px;
     letter-spacing: .15em
 }
 
@@ -1893,7 +2225,7 @@ h2 {
 }
 
 .admin-modal-head h2 {
-    font-size: 29px;
+    font-size: 31px;
     margin: 8px 0 0
 }
 
@@ -1910,7 +2242,7 @@ h2 {
 .admin-detail-avatar {
     width: 43px;
     height: 43px;
-    font-size: 16px
+    font-size: 18px
 }
 
 .admin-detail-name>div:last-child {
@@ -1920,11 +2252,11 @@ h2 {
 }
 
 .admin-detail-name strong {
-    font-size: 14px
+    font-size: 16px
 }
 
 .admin-detail-name small {
-    font-size: 9px;
+    font-size: 11px;
     color: #92978c
 }
 
@@ -1944,7 +2276,7 @@ h2 {
 .admin-detail-grid small,
 .admin-message-box small,
 .admin-modal-status {
-    font-size: 8px;
+    font-size: 10px;
     letter-spacing: .14em;
     color: #92978c;
     font-weight: 700
@@ -1955,7 +2287,7 @@ h2 {
     display: flex;
     align-items: center;
     gap: 7px;
-    font-size: 10px;
+    font-size: 12px;
     color: #3c4537;
     overflow-wrap: anywhere
 }
@@ -1972,7 +2304,7 @@ h2 {
 }
 
 .admin-message-box p {
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.7;
     color: #62695c;
     margin: 9px 0 0;
@@ -1991,7 +2323,7 @@ h2 {
     border: 1px solid #dfe3d7;
     background: #fff;
     padding: 0 10px;
-    font-size: 10px;
+    font-size: 12px;
     color: #41493b
 }
 
@@ -2008,7 +2340,7 @@ h2 {
     align-items: center;
     justify-content: center;
     padding: 0 14px;
-    font-size: 9px
+    font-size: 11px
 }
 
 .admin-whatsapp-btn {
@@ -2029,14 +2361,24 @@ h2 {
     place-items: center;
     background: #202722;
     color: #fff;
-    font-size: 12px;
+    font-size: 14px;
     letter-spacing: .1em
 }
 
 @media(max-width:900px) {
+    .admin-appbar-nav {
+        display: none
+    }
+    .admin-appbar-brand {
+        width: auto;
+        flex-basis: auto
+    }
+    .admin-appbar-brand span {
+        display: none
+    }
     .admin-sidebar {
-        width: 205px;
-        flex-basis: 205px
+        width: 190px;
+        flex-basis: 190px
     }
 
     .admin-main {
@@ -2057,12 +2399,20 @@ h2 {
 }
 
 @media(max-width:650px) {
+    .admin-appbar {
+        height: 58px;
+        padding: 0 12px
+    }
+    .admin-appbar-right time {
+        display: none
+    }
     .admin-shell {
         display: block
     }
 
     .admin-sidebar {
         position: relative;
+        top: 58px;
         width: 100%;
         height: auto;
         min-height: 0;
@@ -2084,11 +2434,11 @@ h2 {
     }
 
     .admin-side-brand strong {
-        font-size: 12px
+        font-size: 14px
     }
 
     .admin-side-brand small {
-        font-size: 7px
+        font-size: 9px
     }
 
     .admin-side-label,
@@ -2108,6 +2458,7 @@ h2 {
     }
 
     .admin-main {
+        margin-top: 58px;
         padding: 27px 15px 15px
     }
 
@@ -2116,7 +2467,7 @@ h2 {
     }
 
     .admin-topbar h1 {
-        font-size: 34px
+        font-size: 36px
     }
 
     .admin-top-actions {
@@ -2138,11 +2489,11 @@ h2 {
     }
 
     .admin-stats article>strong {
-        font-size: 29px
+        font-size: 31px
     }
 
     .admin-stat-top {
-        font-size: 9px
+        font-size: 11px
     }
 
     .admin-panel-heading {
@@ -2172,7 +2523,7 @@ h2 {
     }
 
     .admin-footer {
-        font-size: 7px
+        font-size: 9px
     }
 
     .admin-login-card {
