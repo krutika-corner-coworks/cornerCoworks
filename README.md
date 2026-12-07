@@ -167,23 +167,3 @@ Before public launch:
 ## Future additions
 
 The current database structure is ready to extend with an authenticated admin dashboard, lead statuses, CSV export, project progress updates, a gallery, CRM integration and multiple project pages. Those features are not included in this initial coming-soon release.
-
-## Admin dashboard setup
-
-The admin dashboard is available at `/admin`. It uses Supabase Auth for sign-in and a server-only service-role client for reading/updating enquiry records. Only the email configured in `ADMIN_EMAIL` is authorised by the admin API.
-
-1. In Supabase, open **Authentication → Users** and create/invite the administrator account. Use the same email address in `ADMIN_EMAIL`.
-2. Add these values to `.env.local`:
-
-   ```env
-   NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY
-   ADMIN_EMAIL=admin@yourdomain.com
-   ```
-
-   The public anon/publishable key is intended for browser authentication. Never put the service-role key in a `NEXT_PUBLIC_` variable.
-3. In Supabase **SQL Editor**, run the updated `supabase/schema.sql` script. It creates or upgrades the events table and adds the enquiry columns used by the dashboard.
-4. Restart the development server (`Ctrl+C`, then `npm run dev`) and visit `http://localhost:3000/admin`.
-5. Sign in with the administrator account created in Supabase Authentication.
-
-The dashboard supports enquiry management and CSV export, plus event creation (title, start date/time, optional location, and link) and New/Activated/Closed status management. Activated future events appear on the public homepage; event details and registration link to the URL entered by the admin. Event administration is protected by the Supabase access token and `ADMIN_EMAIL` check. For production, use a strong unique admin password, enable MFA in Supabase where possible, and restrict administrator account creation to trusted personnel.
