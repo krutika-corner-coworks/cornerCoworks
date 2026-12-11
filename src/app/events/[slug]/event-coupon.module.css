@@ -143,6 +143,10 @@
   font-weight: 600;
 }
 
+.requiredMark {
+  color: #b3261e;
+}
+
 .textInput {
   display: block;
   width: 100%;
@@ -154,6 +158,10 @@
   color: #141b2d;
   font: inherit;
   font-size: 16px;
+}
+
+.inputError {
+  border-color: #b3261e;
 }
 
 .textInput:focus,
@@ -242,34 +250,20 @@
   color: #fff;
 }
 
+.primaryButton:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+}
+
 .secondaryButton {
   background: #eef2f9;
   color: #1f3870;
 }
 
-.resendRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: 12px;
+.formHint {
+  margin: 8px 0 0;
   color: #5d6780;
   font-size: 13px;
-}
-
-.textButton {
-  padding: 4px 0;
-  border: 0;
-  background: transparent;
-  color: #1f3870;
-  cursor: pointer;
-  font: inherit;
-  font-weight: 700;
-}
-
-.textButton:disabled {
-  color: #8b93a5;
-  cursor: not-allowed;
 }
 
 .error {

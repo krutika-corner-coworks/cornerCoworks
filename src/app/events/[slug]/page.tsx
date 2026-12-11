@@ -54,7 +54,6 @@ type RouteProps = {
     status?: string;
     autoClose?: string;
     capReached?: string;
-    preview?: string;
   }>;
 };
 
@@ -86,5 +85,5 @@ export default async function EventRoute({ params, searchParams }: RouteProps) {
     search.capReached === "true" ||
     search.capReached === "1";
 
-  return <EventCouponPage campaign={campaign} isClosed={isClosed} simulateError={search.preview === "error"} />;
+  return <EventCouponPage campaign={campaign} isClosed={isClosed} />;
 }
