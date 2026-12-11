@@ -528,6 +528,79 @@
   background: #f2f5fa
 }
 
+.admin-login-shell {
+  background-color: #f4f6fa
+}
+
+.admin-sidebar {
+  background-color: #fff
+}
+
+.admin-loading {
+  background-color: #f4f6fa
+}
+
+.admin-side-brand > span {
+  background: #edf2fb;
+  color: #1c3268
+}
+
+.admin-side-active {
+  background: #edf2fb;
+  color: #1c3268
+}
+
+.admin-side-muted,
+.admin-side-bottom > button {
+  color: #68728a
+}
+
+.admin-secure-note,
+.admin-login-foot svg,
+.admin-stat-top svg,
+.admin-detail-grid svg,
+.admin-view-btn,
+.admin-footer span {
+  color: #3a8a4c
+}
+
+.admin-side-brand small,
+.admin-secure-note small,
+.admin-side-label {
+  color: #68728a
+}
+
+.admin-secure-note strong {
+  color: #34415d
+}
+
+.admin-welcome-dot {
+  background: #3a8a4c
+}
+
+.admin-primary-btn,
+.admin-export-btn {
+  background-color: #1c3268
+}
+
+.admin-whatsapp-btn {
+  background-color: #3a8a4c
+}
+
+.admin-primary-btn:hover,
+.admin-export-btn:hover,
+.admin-whatsapp-btn:hover {
+  background: #142750;
+  color: #fff
+}
+
+.admin-login-icon,
+.admin-avatar,
+.admin-detail-avatar {
+  background: #edf2fb;
+  color: #1c3268
+}
+
 .admin-message-box p {
   color: #465675
 }

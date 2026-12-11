@@ -26,4 +26,18 @@ alter table public.enquiries enable row level security;
 -- Safe migration for projects where the enquiries table was created before the admin dashboard.
 alter table public.enquiries add column if not exists status text not null default 'New';
 alter table public.enquiries drop constraint if exists enquiries_status_check;
-alter table public.enquiries add constraint enquiries_status_check check (status in ('New', 'Contacted', 'Qualified', 'Closed'));
+do $$
+declare
+  allowed_statuses text[];
+begin
+  select coalesce(array_agg(distinct status), array[]::text[])
+    into allowed_statuses
+    from public.enquiries;
+
+  allowed_statuses := allowed_statuses || array['New', 'Contacted', 'Qualified', 'Closed'];
+
+  execute format(
+    'alter table public.enquiries add constraint enquiries_status_check check (status = any (%L::text[]))',
+    allowed_statuses
+  );
+end $$;
