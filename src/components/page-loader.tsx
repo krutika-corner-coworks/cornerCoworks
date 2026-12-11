@@ -3,6 +3,13 @@
 import { useEffect, useState } from "react";
 import { BuildingAnimated, CoffeeAnimated, MonitorAnimated, ShieldAnimated } from "./animated-icons";
 
+const loaderIcons = [
+  { Icon: BuildingAnimated, label: "Building" },
+  { Icon: MonitorAnimated, label: "Work-ready setup" },
+  { Icon: CoffeeAnimated, label: "Coffee & conversations" },
+  { Icon: ShieldAnimated, label: "Thoughtful environment" },
+];
+
 /**
  * Full-screen loader overlay shown while the page loads.
  * Fades out once the browser has finished loading (window "load"),
@@ -21,18 +28,31 @@ export function PageLoader({ children }: { children: React.ReactNode }) {
   const DEBUG_LOADER_SECONDS = 0;
 
   useEffect(() => {
-    if (DEBUG_LOADER_SECONDS > 0) {
-      const test = window.setTimeout(() => setLoaded(true), DEBUG_LOADER_SECONDS * 1000);
-      return () => window.clearTimeout(test);
-    }
-    if (document.readyState === "complete") {
+    let safety: number | undefined;
+    const markLoaded = () => {
       setLoaded(true);
+      if (safety !== undefined) {
+        window.clearTimeout(safety);
+        safety = undefined;
+      }
+    };
+
+    if (DEBUG_LOADER_SECONDS > 0) {
+      safety = window.setTimeout(markLoaded, DEBUG_LOADER_SECONDS * 1000);
     } else {
-      window.addEventListener("load", () => setLoaded(true), { once: true });
+      if (document.readyState === "complete") {
+        markLoaded();
+      } else {
+        window.addEventListener("load", markLoaded, { once: true });
+        // Never block longer than 5s, even if something stalls.
+        safety = window.setTimeout(markLoaded, 5000);
+      }
     }
-    // Never block longer than 5s, even if something stalls.
-    const safety = window.setTimeout(() => setLoaded(true), 5000);
-    return () => window.clearTimeout(safety);
+
+    return () => {
+      window.removeEventListener("load", markLoaded);
+      if (safety !== undefined) window.clearTimeout(safety);
+    };
   }, []);
 
   useEffect(() => {
@@ -41,27 +61,35 @@ export function PageLoader({ children }: { children: React.ReactNode }) {
     return () => window.clearTimeout(fade);
   }, [loaded]);
 
-  const icons = [
-    { Icon: BuildingAnimated, label: "Building", color: "#10224f" },
-    { Icon: MonitorAnimated, label: "Work-ready setup", color: "#10224f" },
-    { Icon: CoffeeAnimated, label: "Coffee & conversations", color: "#10224f" },
-    { Icon: ShieldAnimated, label: "Thoughtful environment", color: "#10224f" },
-  ];
-
   // Cross-fade: hold each icon, then softly morph to the next (no hard pop).
   useEffect(() => {
-    const outTimer = window.setTimeout(() => setPhase("out"), 950);
-    const swapTimer = window.setTimeout(() => {
-      setActive((n) => (n + 1) % icons.length);
-      setPhase("in");
-    }, 1300);
+    if (gone) return;
+    let outTimer: number;
+    let swapTimer: number;
+    let cancelled = false;
+
+    const cycle = () => {
+      outTimer = window.setTimeout(() => {
+        if (cancelled) return;
+        setPhase("out");
+        swapTimer = window.setTimeout(() => {
+          if (cancelled) return;
+          setActive((n) => (n + 1) % loaderIcons.length);
+          setPhase("in");
+          cycle();
+        }, 350);
+      }, 950);
+    };
+
+    cycle();
     return () => {
+      cancelled = true;
       window.clearTimeout(outTimer);
       window.clearTimeout(swapTimer);
     };
-  });
+  }, [gone]);
 
-  const current = icons[active];
+  const current = loaderIcons[active];
 
   return (
     <>

@@ -2,6 +2,18 @@
 
 import Image from "next/image";
 import { useState, type FormEvent, type ReactNode } from "react";
+import {
+  Armchair,
+  CalendarDays,
+  CreditCard,
+  FileText,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  SlidersHorizontal,
+  Users,
+  X,
+} from "lucide-react";
 import styles from "./admin-workspace.module.css";
 
 type AdminPage = "dash" | "leads" | "members" | "bookings" | "spaces" | "rules" | "roc" | "payments";
@@ -10,16 +22,16 @@ type Booking = { name: string; account: string; cabin: string; when: string; pai
 
 const stages = ["New", "Called", "Video sent", "Form filled", "Visit booked", "Member", "Waitlist"];
 const nextActions = ["Mark called", "Send video", "Form filled", "Book visit", "Convert"];
-const navigation: { id: AdminPage; label: string }[] = [
-  { id: "dash", label: "Dashboard" },
-  { id: "leads", label: "Leads" },
-  { id: "members", label: "Members" },
-  { id: "bookings", label: "Bookings" },
-  { id: "spaces", label: "Spaces and seats" },
-  { id: "rules", label: "Plans and rules" },
-  { id: "roc", label: "ROC register" },
-  { id: "payments", label: "Payments" },
-];
+const navigation = [
+  { id: "dash", label: "Dashboard", icon: LayoutDashboard },
+  { id: "leads", label: "Leads", icon: Users },
+  { id: "members", label: "Members", icon: Users },
+  { id: "bookings", label: "Bookings", icon: CalendarDays },
+  { id: "spaces", label: "Spaces and seats", icon: Armchair },
+  { id: "rules", label: "Plans and rules", icon: SlidersHorizontal },
+  { id: "roc", label: "ROC register", icon: FileText },
+  { id: "payments", label: "Payments", icon: CreditCard },
+] satisfies { id: AdminPage; label: string; icon: typeof LayoutDashboard }[];
 
 const initialLeads: Lead[] = [
   { id: "l1", name: "Sanjay Rathore", phone: "98271 55210", source: "Website form", stage: 0, note: "GST consultant" },
@@ -155,6 +167,7 @@ export default function AdminWorkspace({ onSignOut }: { onSignOut: () => Promise
   const [newLeadPhone, setNewLeadPhone] = useState("");
   const [newLeadSource, setNewLeadSource] = useState("BNI list");
   const [spaceStatus, setSpaceStatus] = useState<Record<string, boolean>>({});
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const showToast = (message: string) => {
     setToastMessage(message);
@@ -544,20 +557,44 @@ export default function AdminWorkspace({ onSignOut }: { onSignOut: () => Promise
         <span className={styles.clock}>Fri 15 Jan 2027, 9:40 am · Happy hours</span>
       </header>
       <div className={styles.shell}>
-        <aside className={styles.sidebar}>
+        <aside className={`${styles.sidebar} ${mobileMenuOpen ? styles.sidebarOpen : ""}`}>
+          <button
+            className={styles.menuToggle}
+            type="button"
+            aria-label={mobileMenuOpen ? "Close admin menu" : "Open admin menu"}
+            aria-expanded={mobileMenuOpen}
+            onClick={() => setMobileMenuOpen((open) => !open)}
+          >
+            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+            <span>{mobileMenuOpen ? "Close menu" : "Menu"}</span>
+          </button>
           <div className={styles.profile}>
             <div className={styles.avatar}>T</div>
-            <div><b>Tanul</b><small>Founder · Admin</small></div>
+            <div className={styles.profileText}><b>Tanul</b><small>Founder · Admin</small></div>
           </div>
           <nav className={styles.navigation} aria-label="Admin sections">
             {navigation.map((item) => (
-              <button className={`${styles.nav} ${activePage === item.id ? styles.navActive : ""}`} key={item.id} onClick={() => setActivePage(item.id)}>
-                {item.label}
+              <button
+                className={`${styles.nav} ${activePage === item.id ? styles.navActive : ""}`}
+                key={item.id}
+                title={item.label}
+                aria-label={item.label}
+                aria-current={activePage === item.id ? "page" : undefined}
+                onClick={() => {
+                  setActivePage(item.id);
+                  setMobileMenuOpen(false);
+                }}
+              >
+                <item.icon className={styles.navIcon} size={18} aria-hidden="true" />
+                <span className={styles.navLabel}>{item.label}</span>
                 {item.id === "leads" && leads.filter((lead) => lead.stage === 0).length > 0 && <span className={styles.navCount}>{leads.filter((lead) => lead.stage === 0).length}</span>}
               </button>
             ))}
           </nav>
-          <button className={styles.signOut} onClick={() => void signOut()}>Sign out</button>
+          <button className={styles.signOut} title="Sign out" onClick={() => void signOut()}>
+            <LogOut className={styles.navIcon} size={18} aria-hidden="true" />
+            <span className={styles.navLabel}>Sign out</span>
+          </button>
         </aside>
         <main className={styles.main}>
           <div className={styles.fade} key={activePage}>{pageContent[activePage]()}</div>
