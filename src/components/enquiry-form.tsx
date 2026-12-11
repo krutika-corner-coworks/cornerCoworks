@@ -90,8 +90,7 @@ export function EnquiryForm() {
         <FieldError id="interest-error" message={errors.interest} />
       </label> */}
       {/* <label>Leave Your Message <small>(Optional)</small><textarea name="message" placeholder="Tell us a little about what you are looking for..." rows={4} maxLength={1500} /></label> */}
-      {/* <div className="consent-field"><div className="consent-row"><input type="checkbox" id="consent" name="consent" value="yes" required aria-invalid={Boolean(errors.consent)} aria-describedby={errors.consent ? "consent-error" : undefined} onChange={() => clearError("consent")} /><label htmlFor="consent">I agree to be contacted about this project and accept the privacy notice.</label></div><FieldError id="consent-error" message={errors.consent} /></div>
-      <div className="honeypot" aria-hidden="true"><label>Leave this field empty<input name="website" tabIndex={-1} autoComplete="off" /></label></div> */}
+      <div className="honeypot" aria-hidden="true"><label>Leave this field empty<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
       <button className="button button-submit" type="submit" disabled={status === "loading"}>
         {status === "loading" ? <>Submitting <LoaderCircle className="spin" size={17} /></> : <>Know more about Corner CoWorks<ArrowRight size={17} /></>}
       </button>

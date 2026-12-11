@@ -7,7 +7,7 @@ A responsive, cinematic coming-soon landing page for a Tech Park / commercial re
 - Full-screen muted looping construction-video hero
 - Responsive sections for project vision, highlights and location
 - Enquiry form with validation and explicit consent tracking when provided
-- Server-side IP capture and optional approximate IP-based location
+- Enquiry data storage; the enquiry endpoint does not collect visitor IP addresses
 - Supabase lead storage
 - Email notification through Resend
 - WhatsApp notification using an approved WhatsApp message template
@@ -88,8 +88,8 @@ Phone: {{2}}
 Email: {{3}}
 Interest: {{4}}
 Message: {{5}}
-IP address: {{6}}
-Approx. location: {{7}}
+IP address: {{6}} (always "Not collected")
+Approx. location: {{7}} (always "Not collected")
 Submitted at: {{8}}
 ```
 
@@ -155,12 +155,12 @@ Before public launch:
 
 - Replace all placeholder project copy, location and contact details.
 - Add the approved construction video and project logo.
-- Publish a privacy policy explaining lead collection, contact consent, IP logging and third-party processing.
-- Confirm the client's legal basis and retention period for storing IP and enquiry data.
+- Publish a privacy policy explaining enquiry collection, contact consent, and configured third-party processing.
+- Confirm the client's legal basis and retention period for storing enquiry data.
 - Restrict database access and keep the Supabase service-role key server-only.
-- Configure trusted proxy/IP handling for the hosting provider. Do not blindly trust arbitrary forwarded IP headers.
-- IP-derived location is approximate and can be wrong (VPNs, mobile networks and ISP routing). It is not GPS location.
-- Add a production rate limiter (for example Upstash Redis) and CAPTCHA/Turnstile before advertising the site.
+- The app sends standard security headers, including a Content Security Policy. Review CSP allowances when adding third-party scripts, images, fonts or frames.
+- Configure platform-level rate limiting and CAPTCHA/Turnstile before advertising the public enquiry endpoint. Same-origin checks and a honeypot are not substitutes for rate limiting.
+- Visitor IP addresses are not collected by the enquiry endpoint. If that changes, update the privacy notice and configure trusted proxy handling first.
 - Configure monitoring, backups and a data-retention process.
 - Test on mobile, slow networks and major browsers.
 
