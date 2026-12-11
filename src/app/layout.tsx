@@ -35,6 +35,7 @@ export const metadata: Metadata = {
   authors: [{ name: projectName }],
   creator: projectName,
   publisher: projectName,
+  other: { "business-profile-verification": "OpTNd6iCsh7U3k7ROtbmxShDqUfMrq_57ZwMPVBYocs" },
   alternates: { canonical: "/" },
   icons: { icon: "/building.svg" },
   openGraph: {
